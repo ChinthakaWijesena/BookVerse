@@ -33,10 +33,21 @@
                 </li>
             </ul>
             <c:if test="${not empty paramValues.interests}">
-                <p>First selected interest (EL <code>paramValues</code>): <strong>${paramValues.interests[0]}</strong></p>
+                <p><strong>Primary Interest:</strong> <c:out value="${paramValues.interests[0]}"/></p>
             </c:if>
         </div>
     </c:otherwise>
 </c:choose>
+
+<div class="card">
+    <h3>Session &amp; Device Info</h3>
+    <ul>
+        <li><strong>Session Visits:</strong> ${sessionScope.visits}</li>
+        <li><strong>Last Viewed Book:</strong> <c:out value="${empty cookie.lastBook ? 'None yet' : cookie.lastBook.value}"/></li>
+        <li><strong>Preferred Language:</strong> <c:out value="${headerValues['Accept-Language'][0]}"/></li>
+        <li><strong>Browser:</strong> <c:out value="${header['User-Agent']}"/></li>
+        <li><strong>Request Method:</strong> ${pageContext.request.method} (${pageContext.request.contextPath})</li>
+    </ul>
+</div>
 
 <jsp:include page="/WEB-INF/fragments/footer.jsp"/>

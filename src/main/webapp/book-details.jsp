@@ -21,7 +21,7 @@
             <p><strong>Available Copies:</strong> ${b.copies}</p>
             <p><strong>Price:</strong> Rs. ${b.price}</p>
             <p><strong>Status:</strong> <bv:statusBadge status="${b.status}"/></p>
-            <p><strong>Stock Check (EL):</strong> ${b.copies < 2 ? 'Low Stock - Reserve Now!' : 'Good Stock'}</p>
+            <p><strong>Availability Note:</strong> ${b.copies < 2 ? 'Low Stock - Reserve Now!' : 'Good Stock'}</p>
 
             <c:if test="${b.copies > 0}">
                 <form action="${pageContext.request.contextPath}/books" method="post">

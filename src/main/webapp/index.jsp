@@ -12,8 +12,13 @@
 
 <div class="card">
     <h1>Welcome to <c:out value="${initParam.libraryName}"/></h1>
-    <p>Browse books, reserve copies, manage your member profile, and learn JSP, EL, JSTL &amp; Custom Tags.</p>
-    <p>Today: <fmt:formatDate type="date" value="${pageScope.today}"/> | Your visits: ${sessionScope.visits}</p>
+    <p>Browse our collection, reserve available copies, and manage your library membership in one place.</p>
+    <c:catch var="dateError">
+        <p>Today: <fmt:formatDate type="date" value="${pageScope.today}"/> | Your visits: ${sessionScope.visits}</p>
+    </c:catch>
+    <c:if test="${dateError != null}">
+        <p>Your visits: ${sessionScope.visits}</p>
+    </c:if>
 
     <%-- Example of jsp:element with jsp:attribute --%>
     <jsp:element name="a">
@@ -38,5 +43,18 @@
         <p>${empty sessionScope.member ? 'Guest' : sessionScope.member.name}</p>
     </div>
 </div>
+
+<c:if test="${not empty applicationScope.books}">
+    <div class="card">
+        <h3>Featured Book</h3>
+        <p><strong>${applicationScope.books[0].title}</strong> by ${applicationScope.books[0].author}</p>
+        <c:if test="${not empty cookie.lastBook}">
+            <p>Last viewed: <c:out value="${cookie.lastBook.value}"/></p>
+        </c:if>
+    </div>
+</c:if>
+
+<c:set var="tempNotice" value="" scope="page"/>
+<c:remove var="tempNotice" scope="page"/>
 
 <jsp:include page="/WEB-INF/fragments/footer.jsp"/>

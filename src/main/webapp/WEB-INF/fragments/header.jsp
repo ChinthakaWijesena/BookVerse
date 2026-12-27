@@ -17,7 +17,6 @@
             <a href="${pageContext.request.contextPath}/reservations.jsp">Reservations</a>
             <a href="${pageContext.request.contextPath}/register.jsp">Register</a>
             <a href="${pageContext.request.contextPath}/profile.jsp">Profile</a>
-            <a href="${pageContext.request.contextPath}/el-demo.jsp">EL Demo</a>
         </nav>
     </div>
 </header>
